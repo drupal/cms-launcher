@@ -267,18 +267,26 @@
       {/if}
       <footer>
         {#if url}
-          <button title={$i18n.t('button.clearCache')} class="spin-on-await" onclick={clearCache}>
-            <CacheClearIcon width="32" />
-          </button>
-          <button title={$i18n.t('button.open')} onclick={() => drupal('open')}>
-            <FolderIcon width="32" />
-          </button>
-          <button title={$i18n.t('button.login')} onclick={login}>
-            <LoginIcon width="32" />
-          </button>
-          <button title={$i18n.t('button.delete')} onclick={deleteSite}>
-            <TrashIcon width="32" />
-          </button>
+          <div class="site-actions">
+            <button title={$i18n.t('button.login')} onclick={login}>
+              <span aria-hidden="true"><LoginIcon width="20" /></span>
+              {$i18n.t('button.login')}
+            </button>
+            <button title={$i18n.t('button.clearCache')} class="spin-on-await" onclick={clearCache}>
+              <span aria-hidden="true"><CacheClearIcon width="20" /></span>
+              {$i18n.t('button.clearCache')}
+            </button>
+          </div>
+          <div class="site-actions">
+            <button title={$i18n.t('button.open')} onclick={() => drupal('open')}>
+              <span aria-hidden="true"><FolderIcon width="20" /></span>
+              {$i18n.t('button.open')}
+            </button>
+            <button class="delete" title={$i18n.t('button.delete')} onclick={deleteSite}>
+              <span aria-hidden="true"><TrashIcon width="20" /></span>
+              {$i18n.t('button.delete')}
+            </button>
+          </div>
         {:else if wasDeleted}
           <button title={$i18n.t('button.start')} onclick={startDrupal}>
             <ReinstallIcon width="48" />
@@ -324,7 +332,7 @@
     }
   }
 
-  .spin-on-await:disabled {
+  .spin-on-await:disabled span {
     animation: spin 600ms linear infinite;
   }
 
@@ -433,6 +441,50 @@
 
   footer {
     margin-top: 2rem;
+  }
+
+  .site-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+  }
+
+  .site-actions + .site-actions {
+    margin-top: .5rem;
+  }
+
+  .site-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    font: inherit;
+    color: #0444c4;
+    opacity: 1;
+
+    &.delete {
+      color: #b00;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: #f2f5fa;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #0550e6;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+  }
+
+  .site-actions span {
+    display: flex;
   }
 
   footer button {
